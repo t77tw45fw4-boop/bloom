@@ -1,0 +1,464 @@
+ 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F7F3ED">
+<title>Bloom – Mein Weg</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #F7F3ED;
+  color: #60574D;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 28px 20px 120px;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: normal;
+  margin: 12px 0;
+}
+h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+small {
+  color: #82786D;
+  letter-spacing: 1px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 24px;
+  margin: 16px 0;
+  box-shadow: 0 4px 20px #60574D08;
+}
+.green { background: #E5EBDD; }
+.sand { background: #EDDFD1; }
+.number {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: #637659;
+}
+button {
+  background: #849675;
+  color: white;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 14px;
+  font-size: 16px;
+  cursor: pointer;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #D9D0C5;
+  border-radius: 12px;
+  background: white;
+  font-size: 16px;
+  color: #60574D;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  background: #FFFCF7;
+  border-top: 1px solid #E5DDD2;
+  padding: 12px 4px calc(12px + env(safe-area-inset-bottom));
+}
+nav button {
+  background: transparent;
+  color: #637659;
+  font-size: 11px;
+  padding: 5px;
+}
+nav span {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+.page { display: none; }
+.active { display: block; }
+.plant {
+  text-align: center;
+  font-size: 90px;
+  padding: 15px;
+}
+.item {
+  padding: 14px 0;
+  border-bottom: 1px solid #EDE7DF;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.progress {
+  height: 8px;
+  background: #CDD6C4;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress div {
+  height: 100%;
+  background: #849675;
+}
+</style>
+</head>
+<body>
+<main>
+
+<section id="home" class="page active">
+  <small>B L O O M</small>
+  <h1>Hallo, du Liebe ♡</h1>
+  <p>Schön, dass du heute hier bist.</p>
+
+  <div class="card green">
+    <small>DEIN NÄCHSTER MEILENSTEIN</small>
+    <h2 id="countdown">Dein nächster Schritt</h2>
+    <p id="milestoneText">Jeder kleine Schritt zählt.</p>
+    <div class="progress">
+      <div id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="plant" id="homePlant">🌱</div>
+  </div>
+
+  <div class="card">
+    <small>DEIN NÄCHSTER TERMIN</small>
+    <h2 id="nextAppointment">Noch kein Termin</h2>
+    <button onclick="show('plan')">Termin eintragen</button>
+  </div>
+
+  <div class="card">
+    <small>DEINE MEDIKAMENTE HEUTE</small>
+    <div id="todayMedication"></div>
+    <button onclick="show('meds')">Medikamentenplan</button>
+  </div>
+
+  <div class="card sand">
+    <h2>🎁 Deine kleine Überraschung</h2>
+    <p id="surprise">Ein Moment nur für dich.</p>
+    <button onclick="openSurprise()">Türchen öffnen</button>
+  </div>
+
+  <div class="card">
+    <small>GEDANKE DES TAGES</small>
+    <p>Auch an Tagen, an denen scheinbar nichts passiert, bist du auf deinem Weg.</p>
+  </div>
+</section>
+
+<section id="plan" class="page">
+  <small>DEINE ORGANISATION</small>
+  <h1>Meine Termine</h1>
+  <div class="card">
+    <h2>Neuer Termin</h2>
+    <input id="appointmentName" placeholder="Bezeichnung">
+    <label>Datum</label>
+    <input id="appointmentDate" type="date">
+    <label>Uhrzeit</label>
+    <input id="appointmentTime" type="time">
+    <button onclick="addAppointment()">Speichern</button>
+  </div>
+  <div class="card">
+    <h2>Terminübersicht</h2>
+    <div id="appointmentList"></div>
+  </div>
+  <div class="card">
+    <h2>Fragen für den Arzt</h2>
+    <textarea id="questions" placeholder="Was möchtest du fragen?"></textarea>
+    <button onclick="saveQuestions()">Speichern</button>
+  </div>
+</section>
+
+<section id="meds" class="page">
+  <small>DEIN BEHANDLUNGSPLAN</small>
+  <h1>Medikamente</h1>
+  <div class="card">
+    <h2>Neuer Eintrag</h2>
+    <input id="medName" placeholder="Medikament">
+    <input id="medDose" placeholder="Dosierung laut ärztlichem Plan">
+    <label>Datum</label>
+    <input id="medDate" type="date">
+    <label>Uhrzeit</label>
+    <input id="medTime" type="time">
+    <button onclick="addMedication()">Speichern</button>
+  </div>
+  <div class="card">
+    <h2>Medikamentenübersicht</h2>
+    <div id="medList"></div>
+  </div>
+</section>
+
+<section id="garden" class="page">
+  <small>DEIN KLEINER RÜCKZUGSORT</small>
+  <h1>Mein Garten</h1>
+  <div class="card green">
+    <div class="plant" id="gardenPlant">🌱</div>
+    <h2 id="gardenTitle">Dein kleiner Samen</h2>
+    <p>Dein Garten wächst mit der Zeit – unabhängig vom Behandlungsergebnis.</p>
+  </div>
+  <div class="card">
+    <h2>Neue Wartephase</h2>
+    <select id="phase">
+      <option>Vorbereitung</option>
+      <option>Stimulation</option>
+      <option>Punktion</option>
+      <option>Embryonalentwicklung</option>
+      <option>Genetische Untersuchung</option>
+      <option>Transfer</option>
+      <option>Schwangerschaftstest</option>
+      <option>Erster Ultraschall</option>
+      <option>Schwangerschaft</option>
+      <option>Auszeit</option>
+    </select>
+    <label>Beginn der Wartephase</label>
+    <input id="phaseStart" type="date">
+    <label>Nächster Meilenstein</label>
+    <input id="phaseEnd" type="date">
+    <button onclick="savePhase()">Wartephase starten</button>
+  </div>
+  <div class="card sand">
+    <h2>Ein kleines Rätsel</h2>
+    <p>Was wird größer, je mehr man davon wegnimmt?</p>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <p>Ein Loch!</p>
+    </details>
+  </div>
+</section>
+
+<section id="journey" class="page">
+  <small>DEIN PERSÖNLICHER WEG</small>
+  <h1>Meine Reise</h1>
+  <div class="card green">
+    <small>❄️ EMBRYONEN-TRESOR</small>
+    <div class="number" id="embryoCount">0</div>
+    <p>Eingefrorene Blastozysten</p>
+    <input id="embryoInput" type="number" min="0" step="1" placeholder="Bestätigte Anzahl">
+    <button onclick="saveEmbryos()">Anzahl speichern</button>
+  </div>
+  <div class="card">
+    <h2>Meine Notizen</h2>
+    <textarea id="notes" rows="6" placeholder="Gedanken und Meilensteine"></textarea>
+    <button onclick="saveNotes()">Speichern</button>
+  </div>
+  <div class="card">
+    <h2>Laborwerte & Kosten</h2>
+    <p>Dieser Bereich wird in einer späteren Version ergänzt.</p>
+  </div>
+  <div class="card">
+    <small>TESTVERSION 1.0</small>
+    <p>Bitte nur fiktive Daten verwenden. Die lokale Speicherung ist noch nicht verschlüsselt.</p>
+  </div>
+</section>
+
+</main>
+
+<nav>
+  <button onclick="show('home')"><span>🏡</span>Heute</button>
+  <button onclick="show('plan')"><span>📅</span>Termine</button>
+  <button onclick="show('meds')"><span>💊</span>Medikamente</button>
+  <button onclick="show('garden')"><span>🌱</span>Garten</button>
+  <button onclick="show('journey')"><span>🤍</span>Reise</button>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+let data = {
+  appointments: [],
+  medications: [],
+  embryos: 0,
+  questions: '',
+  notes: '',
+  phase: null
+};
+
+try {
+  const saved = localStorage.getItem('bloom-v1');
+  if (saved) data = {...data, ...JSON.parse(saved)};
+} catch(e) {}
+
+function save() {
+  try {
+    localStorage.setItem('bloom-v1', JSON.stringify(data));
+  } catch(e) {
+    alert('Speichern nicht möglich.');
+  }
+  render();
+}
+
+function show(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo(0,0);
+  render();
+}
+
+function today() {
+  const d = new Date();
+  return d.getFullYear() + '-' +
+    String(d.getMonth()+1).padStart(2,'0') + '-' +
+    String(d.getDate()).padStart(2,'0');
+}
+
+function dayNumber(date) {
+  return Date.parse(date + 'T00:00:00Z') / 86400000;
+}
+
+function formatDate(date) {
+  return date.split('-').reverse().join('.');
+}
+
+function addAppointment() {
+  const name = $('appointmentName').value.trim();
+  const date = $('appointmentDate').value;
+  if (!name || !date) return alert('Bitte Name und Datum eingeben.');
+  data.appointments.push({name,date,time:$('appointmentTime').value});
+  $('appointmentName').value = '';
+  save();
+}
+
+function addMedication() {
+  const name = $('medName').value.trim();
+  const dose = $('medDose').value.trim();
+  const date = $('medDate').value;
+  if (!name || !dose || !date) return alert('Bitte alle Angaben eintragen.');
+  data.medications.push({name,dose,date,time:$('medTime').value});
+  $('medName').value = '';
+  $('medDose').value = '';
+  save();
+}
+
+function saveEmbryos() {
+  const value = $('embryoInput').value;
+  const n = Number(value);
+  if (value === '' || !Number.isInteger(n) || n < 0)
+    return alert('Bitte eine gültige Anzahl eingeben.');
+  data.embryos = n;
+  save();
+}
+
+function saveQuestions() {
+  data.questions = $('questions').value;
+  save();
+}
+
+function saveNotes() {
+  data.notes = $('notes').value;
+  save();
+}
+
+function savePhase() {
+  const start = $('phaseStart').value;
+  const end = $('phaseEnd').value;
+  if (!start || !end || end < start)
+    return alert('Bitte gültige Daten auswählen.');
+  data.phase = {name:$('phase').value,start,end};
+  save();
+}
+
+function renderList(id, entries, describe, remove) {
+  const target = $(id);
+  target.replaceChildren();
+  if (!entries.length) target.textContent = 'Noch keine Einträge.';
+  entries.forEach(entry => {
+    const row = document.createElement('div');
+    row.className = 'item';
+    const text = document.createElement('p');
+    text.textContent = describe(entry);
+    row.appendChild(text);
+    if (remove) {
+      const btn = document.createElement('button');
+      btn.textContent = 'Löschen';
+      btn.onclick = () => {
+        if (confirm('Eintrag löschen?')) remove(entry);
+      };
+      row.appendChild(btn);
+    }
+    target.appendChild(row);
+  });
+}
+
+function render() {
+  const sort = (a,b) =>
+    (a.date+a.time).localeCompare(b.date+b.time);
+  const appointments = [...data.appointments].sort(sort);
+  const medications = [...data.medications].sort(sort);
+  const next = appointments.find(a => a.date >= today());
+
+  $('nextAppointment').textContent = next ?
+    next.name + ' · ' + formatDate(next.date) + ' ' + next.time :
+    'Noch kein Termin';
+
+  renderList('appointmentList', appointments,
+    a => formatDate(a.date)+' '+a.time+'\n'+a.name,
+    a => {data.appointments = data.appointments.filter(x=>x!==a);save();});
+
+  const medText = m => formatDate(m.date)+' '+m.time+'\n'+m.name+' · '+m.dose;
+
+  renderList('medList', medications, medText,
+    m => {data.medications = data.medications.filter(x=>x!==m);save();});
+
+  renderList('todayMedication',
+    medications.filter(m=>m.date===today()), medText);
+
+  $('embryoCount').textContent = data.embryos;
+
+  if (data.phase) {
+    const p = data.phase;
+    const remaining = dayNumber(p.end)-dayNumber(today());
+    const elapsed = dayNumber(today())-dayNumber(p.start);
+    const total = Math.max(1,dayNumber(p.end)-dayNumber(p.start));
+    const progress = Math.max(0,Math.min(100,elapsed/total*100));
+    $('countdown').textContent = remaining > 0 ?
+      'Noch '+remaining+' Tage' :
+      remaining === 0 ? 'Heute ist dein Meilenstein' :
+      'Dein geplantes Datum ist vorbei';
+    $('milestoneText').textContent = p.name;
+    $('progressBar').style.width = progress+'%';
+    const plant = progress < 25 ? '🌱' :
+      progress < 60 ? '🌿' :
+      progress < 100 ? '🪴' : '🌸';
+    $('homePlant').textContent = plant;
+    $('gardenPlant').textContent = plant;
+    $('gardenTitle').textContent = 'Deine Pflanze wächst';
+  }
+}
+
+function openSurprise() {
+  const messages = [
+    'Gönn dir heute 15 Minuten mit deinem Lieblingsgetränk.',
+    'Hör dir heute drei deiner Lieblingslieder an.',
+    'Schreib einen schönen Gedanken für dein zukünftiges Ich auf.',
+    'Mach es dir gemütlich und genieße einen Film.',
+    'Heute musst du nichts beweisen. Du darfst einfach sein.',
+    'Schenke dir heute einen kleinen Moment in der Natur.',
+    'Denk an eine Erinnerung, die dich zum Lächeln bringt.'
+  ];
+  $('surprise').textContent =
+    messages[dayNumber(today()) % messages.length];
+}
+
+$('questions').value = data.questions;
+$('notes').value = data.notes;
+$('appointmentDate').value = today();
+$('medDate').value = today();
+$('phaseStart').value = today();
+if (data.phase) {
+  $('phase').value = data.phase.name;
+  $('phaseStart').value = data.phase.start;
+  $('phaseEnd').value = data.phase.end;
+}
+render();
+</script>
+</body>
+</html>
